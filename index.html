@@ -310,6 +310,17 @@
           </div>
           <button class="add-btn" onclick="lkAddPoints()">Add →</button>
         </div>
+        <div class="divider"></div>
+
+        <p class="panel-title">Redeem points</p>
+
+        <div class="add-row">
+          <div class="add-pfx-wrap">
+            <span>★</span>
+            <input type="number" id="lk-redeem-pts" placeholder="0" min="1" step="1" />
+          </div>
+          <button class="add-btn" onclick="lkRedeemPoints()">Redeem →</button>
+        </div>
         <ul class="history-list" id="lk-history-list"></ul>
       </div>
 
@@ -404,7 +415,16 @@ function renderCard(prefix, member) {
   list.innerHTML = '';
   [...member.history].reverse().slice(0, 6).forEach(h => {
     const li = document.createElement('li');
-    li.innerHTML = `<span>${h.time}</span><span><span class="h-usd">$${h.usd.toFixed(2)}</span>&nbsp;&nbsp;<span class="h-pts">+${h.pts} pts</span></span>`;
+    const sign = h.pts >= 0 ? '+' : '';
+
+    li.innerHTML = `
+    <span>${h.time}</span>
+    <span>
+    <span class="h-usd">${h.usd > 0 ? `<span class="h-usd">$${h.usd.toFixed(2)}</span>` : ''}</span>
+    &nbsp;&nbsp;
+    <span class="h-pts">${sign}${h.pts} pts</span>
+    </span>
+    `;
     list.appendChild(li);
   });
 }
@@ -466,6 +486,86 @@ function addPoints() {
   renderCard('card-', m);
   const newTier = getTier(m.points).name;
   showToast(newTier !== prevTier ? '🎉 Upgraded to ' + newTier + '!' : '+' + pts + ' pts for $' + usd.toFixed(2));
+}
+
+function redeemPoints() {
+  const pts = parseInt(document.getElementById('redeem-pts').value);
+
+  if (!pts || pts <= 0) {
+    showToast('Enter valid points');
+    return;
+  }
+
+  const members = loadMembers();
+  const m = members[currentPhone];
+
+  if (pts > m.points) {
+    showToast('Not enough points');
+    return;
+  }
+
+  m.points -= pts;
+
+  const now = new Date();
+
+  m.history.push({
+    usd: 0,
+    pts: -pts,
+    time: 'Redeemed ' + now.toLocaleTimeString([], {
+      hour:'2-digit',
+      minute:'2-digit'
+    })
+  });
+
+  members[currentPhone] = m;
+
+  saveMembers(members);
+
+  document.getElementById('redeem-pts').value = '';
+
+  renderCard('card-', m);
+
+  showToast('-' + pts + ' pts redeemed');
+}
+
+function lkRedeemPoints() {
+  const pts = parseInt(document.getElementById('lk-redeem-pts').value);
+
+  if (!pts || pts <= 0) {
+    showToast('Enter valid points');
+    return;
+  }
+
+  const members = loadMembers();
+  const m = members[lkPhone];
+
+  if (pts > m.points) {
+    showToast('Not enough points');
+    return;
+  }
+
+  m.points -= pts;
+
+  const now = new Date();
+
+  m.history.push({
+    usd: 0,
+    pts: -pts,
+    time: 'Redeemed ' + now.toLocaleTimeString([], {
+      hour:'2-digit',
+      minute:'2-digit'
+    })
+  });
+
+  members[lkPhone] = m;
+
+  saveMembers(members);
+
+  document.getElementById('lk-redeem-pts').value = '';
+
+  renderCard('lk-', m);
+
+  showToast('-' + pts + ' pts redeemed');
 }
 
 function backToRegister() {
