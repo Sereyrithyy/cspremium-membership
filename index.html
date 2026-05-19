@@ -1,719 +1,1213 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Membership Card</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Membership Card | Premium Rewards</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  body { min-height: 100vh; background: #f5f2ed; font-family: 'DM Sans', sans-serif; display: flex; align-items: flex-start; justify-content: center; padding: 2rem 1rem 4rem; }
+    body {
+      min-height: 100vh;
+      background: #f5f2ed;
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2rem 1rem 4rem;
+    }
 
-  .container { width: 100%; max-width: 420px; }
+    .container {
+      width: 100%;
+      max-width: 420px;
+    }
 
-  .header { text-align: center; margin-bottom: 2rem; }
-  .header h1 { font-family: 'DM Serif Display', serif; font-size: 28px; color: #1a1a2e; margin-bottom: 6px; }
-  .header p { font-size: 14px; color: #888780; }
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
 
-  /* Tabs */
-  .tabs { display: flex; gap: 6px; background: #ede9e2; border-radius: 14px; padding: 5px; margin-bottom: 1.25rem; }
-  .tab { flex: 1; padding: 10px; border: none; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; background: transparent; color: #888780; transition: all 0.2s; }
-  .tab.active { background: #fff; color: #1a1a2e; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .header h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 28px;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+    }
 
-  /* Cards / panels */
-  .panel { background: #fff; border-radius: 20px; padding: 1.75rem; box-shadow: 0 4px 24px rgba(0,0,0,0.08); margin-bottom: 20px; }
-  .panel-hidden { display: none; }
+    .header p {
+      font-size: 14px;
+      color: #888780;
+    }
 
-  .field { margin-bottom: 1.25rem; }
-  .field label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #888780; margin-bottom: 8px; }
-  .field input { width: 100%; padding: 12px 16px; border: 1.5px solid #e8e4de; border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 15px; color: #1a1a2e; background: #faf9f7; transition: border-color 0.2s, box-shadow 0.2s; outline: none; }
-  .field input:focus { border-color: #1a1a2e; background: #fff; box-shadow: 0 0 0 3px rgba(26,26,46,0.08); }
-  .field input.error { border-color: #e24b4a; }
-  .pfx-wrap { position: relative; }
-  .pfx-wrap .pfx { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 15px; font-weight: 600; color: #aaa89f; pointer-events: none; }
-  .pfx-wrap input { padding-left: 28px; }
-  .error-msg { font-size: 12px; color: #e24b4a; margin-top: 5px; display: none; }
-  .hint { font-size: 12px; color: #aaa89f; margin-top: 6px; }
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: #ede9e2;
+      border-radius: 14px;
+      padding: 5px;
+      margin-bottom: 1.25rem;
+    }
 
-  .btn { width: 100%; padding: 14px; background: #1a1a2e; color: #e8d5b7; border: none; border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; transition: opacity 0.15s, transform 0.1s; margin-top: 0.25rem; }
-  .btn:hover { opacity: 0.85; }
-  .btn:active { transform: scale(0.98); }
-  .btn-outline { background: transparent; color: #5f5e5a; border: 1.5px solid #d3d1c7; margin-top: 0; }
-  .btn-outline:hover { background: #f0ece5; opacity: 1; }
+    .tab {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: #888780;
+      transition: all 0.2s;
+    }
 
-  /* Search result */
-  .search-result { margin-top: 1rem; display: none; }
-  .search-result.visible { display: block; }
-  .found-card { border: 1.5px solid #e8e4de; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
-  .found-card:hover { border-color: #1a1a2e; background: #faf9f7; }
-  .found-avatar { width: 40px; height: 40px; border-radius: 50%; background: #1a1a2e; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #e8d5b7; flex-shrink: 0; }
-  .found-info { flex: 1; min-width: 0; }
-  .found-name { font-size: 15px; font-weight: 600; color: #1a1a2e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .found-meta { font-size: 12px; color: #888780; margin-top: 2px; }
-  .found-pts { font-family: 'DM Serif Display', serif; font-size: 18px; color: #1a1a2e; flex-shrink: 0; }
-  .found-pts span { font-family: 'DM Sans', sans-serif; font-size: 11px; color: #888780; display: block; text-align: right; }
-  .not-found { text-align: center; padding: 1rem 0; color: #888780; font-size: 14px; }
-  .not-found strong { display: block; color: #1a1a2e; font-size: 15px; margin-bottom: 4px; }
+    .tab.active {
+      background: #fff;
+      color: #1a1a2e;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
 
-  /* Membership card visual */
-  .card-section { display: none; margin-top: 0; }
-  .card-section.visible { display: block; }
+    .panel {
+      background: #fff;
+      border-radius: 20px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+      margin-bottom: 20px;
+    }
 
-  .membership-card { position: relative; width: 100%; height: 220px; border-radius: 20px; background: linear-gradient(140deg, #1a1a2e 0%, #16213e 55%, #0f3460 100%); overflow: hidden; box-shadow: 0 20px 60px rgba(15,52,96,0.4), 0 2px 8px rgba(0,0,0,0.15); animation: revealCard 0.55s cubic-bezier(0.23,1,0.32,1) both; }
-  @keyframes revealCard { from { opacity: 0; transform: translateY(28px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
-  .card-top-bar { position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, #c9a96e, #e8d5b7, #c9a96e); }
-  .orb { position: absolute; border-radius: 50%; background: rgba(232,213,183,0.07); }
-  .orb1 { width: 240px; height: 240px; top: -90px; right: -70px; }
-  .orb2 { width: 160px; height: 160px; bottom: -70px; left: -40px; }
-  .card-inner { position: relative; padding: 22px 26px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
-  .card-top-row { display: flex; align-items: center; justify-content: space-between; }
-  .org-row { display: flex; align-items: center; gap: 10px; }
-  .initials-circle { width: 32px; height: 32px; border-radius: 50%; background: #e8d5b7; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #1a1a2e; flex-shrink: 0; }
-  .org-name { font-family: 'DM Serif Display', serif; font-size: 13px; color: #e8d5b7; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
-  .card-badge { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #c9a96e; border: 1px solid rgba(201,169,110,0.45); border-radius: 20px; padding: 4px 11px; }
-  .card-mid { display: flex; align-items: baseline; gap: 6px; }
-  .card-pts-num { font-family: 'DM Serif Display', serif; font-size: 30px; color: #e8d5b7; line-height: 1; }
-  .card-pts-lbl { font-size: 12px; color: #e8d5b7; opacity: 0.6; letter-spacing: 0.08em; text-transform: uppercase; }
-  .card-bottom .member-name { font-family: 'DM Serif Display', serif; font-size: 20px; color: #f5efe6; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .card-bottom .meta-row { display: flex; justify-content: space-between; align-items: center; }
-  .phone-display { font-size: 12px; color: #e8d5b7; opacity: 0.7; }
-  .member-id { font-size: 11px; color: #e8d5b7; opacity: 0.4; letter-spacing: 0.1em; text-transform: uppercase; }
+    .panel-hidden {
+      display: none;
+    }
 
-  /* Points panel */
-  .points-panel { background: #fff; border-radius: 20px; padding: 1.5rem; box-shadow: 0 4px 24px rgba(0,0,0,0.07); margin-top: 1.25rem; animation: revealCard 0.55s 0.1s cubic-bezier(0.23,1,0.32,1) both; }
-  .panel-title { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #888780; margin-bottom: 1rem; }
-  .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.25rem; }
-  .stat-box { background: #faf9f7; border-radius: 12px; padding: 14px; }
-  .stat-label { font-size: 11px; color: #aaa89f; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 4px; }
-  .stat-value { font-family: 'DM Serif Display', serif; font-size: 22px; color: #1a1a2e; }
-  .stat-sub { font-size: 12px; color: #888780; margin-top: 2px; }
-  .progress-wrap { margin-bottom: 1.25rem; }
-  .progress-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .progress-label { font-size: 12px; color: #888780; }
-  .progress-pct { font-size: 12px; font-weight: 600; color: #1a1a2e; }
-  .progress-track { height: 6px; background: #f0ece5; border-radius: 99px; overflow: hidden; }
-  .progress-fill { height: 100%; background: linear-gradient(90deg, #c9a96e, #e8d5b7); border-radius: 99px; transition: width 0.8s cubic-bezier(0.23,1,0.32,1); }
-  .add-row { display: flex; gap: 8px; }
-  .add-pfx-wrap { position: relative; flex: 1; }
-  .add-pfx-wrap span { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; font-weight: 600; color: #aaa89f; pointer-events: none; }
-  .add-pfx-wrap input { width: 100%; padding: 11px 14px 11px 26px; border: 1.5px solid #e8e4de; border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 15px; color: #1a1a2e; background: #faf9f7; outline: none; transition: border-color 0.2s; }
-  .add-pfx-wrap input:focus { border-color: #1a1a2e; background: #fff; }
-  .add-btn { padding: 11px 18px; background: #1a1a2e; color: #e8d5b7; border: none; border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: opacity 0.15s, transform 0.1s; }
-  .add-btn:hover { opacity: 0.85; }
-  .add-btn:active { transform: scale(0.97); }
-  .tier-pill { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 1rem; }
-  .t-bronze { background: #f5ede0; color: #9a6b3c; }
-  .t-silver { background: #eef0f2; color: #5a6472; }
-  .t-gold   { background: #fdf3dc; color: #8a6400; }
-  .t-plat   { background: #e8e6f0; color: #3c3480; }
-  .history-list { list-style: none; margin-top: 1rem; }
-  .history-list li { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f0ece5; font-size: 13px; color: #5f5e5a; }
-  .history-list li:last-child { border-bottom: none; }
-  .h-pts { font-weight: 600; color: #3b6d11; }
-  .h-usd { color: #888780; font-size: 12px; }
+    .field {
+      margin-bottom: 1.25rem;
+    }
 
-  .action-row { display: flex; gap: 8px; margin-top: 1.25rem; }
-  .action-row button { flex: 1; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #888780;
+      margin-bottom: 8px;
+    }
 
-  /* Members list */
-  .members-panel { background: #fff; border-radius: 20px; padding: 1.75rem; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
-  .members-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
-  .members-title { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #888780; }
-  .members-count { font-size: 12px; color: #aaa89f; }
-  .member-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0ece5; cursor: pointer; transition: background 0.15s; border-radius: 8px; padding-left: 4px; padding-right: 4px; }
-  .member-row:last-child { border-bottom: none; }
-  .member-row:hover { background: #faf9f7; }
-  .m-avatar { width: 36px; height: 36px; border-radius: 50%; background: #1a1a2e; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #e8d5b7; flex-shrink: 0; }
-  .m-info { flex: 1; min-width: 0; }
-  .m-name { font-size: 14px; font-weight: 600; color: #1a1a2e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .m-phone { font-size: 12px; color: #888780; margin-top: 1px; }
-  .m-right { text-align: right; flex-shrink: 0; }
-  .m-pts { font-family: 'DM Serif Display', serif; font-size: 16px; color: #1a1a2e; }
-  .m-tier { font-size: 11px; color: #aaa89f; }
-  .empty-state { text-align: center; padding: 2rem 0; color: #aaa89f; font-size: 14px; }
+    .field input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #e8e4de;
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: #1a1a2e;
+      background: #faf9f7;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
 
-  .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(20px); background: #1a1a2e; color: #e8d5b7; font-size: 13px; font-weight: 500; padding: 10px 20px; border-radius: 20px; opacity: 0; transition: opacity 0.3s, transform 0.3s; pointer-events: none; white-space: nowrap; z-index: 99; }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .field input:focus {
+      border-color: #1a1a2e;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(26, 26, 46, 0.08);
+    }
 
-  .divider { height: 1px; background: #f0ece5; margin: 1.25rem 0; }
-</style>
+    .field input.error {
+      border-color: #e24b4a;
+    }
+
+    .pfx-wrap {
+      position: relative;
+    }
+
+    .pfx-wrap .pfx {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      font-weight: 600;
+      color: #aaa89f;
+      pointer-events: none;
+    }
+
+    .pfx-wrap input {
+      padding-left: 28px;
+    }
+
+    .error-msg {
+      font-size: 12px;
+      color: #e24b4a;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #aaa89f;
+      margin-top: 6px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: #1a1a2e;
+      color: #e8d5b7;
+      border: none;
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+      margin-top: 0.25rem;
+    }
+
+    .btn:hover {
+      opacity: 0.85;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #5f5e5a;
+      border: 1.5px solid #d3d1c7;
+      margin-top: 0;
+    }
+
+    .btn-outline:hover {
+      background: #f0ece5;
+      opacity: 1;
+    }
+
+    .search-result {
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .search-result.visible {
+      display: block;
+    }
+
+    .found-card {
+      border: 1.5px solid #e8e4de;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .found-card:hover {
+      border-color: #1a1a2e;
+      background: #faf9f7;
+    }
+
+    .found-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #1a1a2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #e8d5b7;
+      flex-shrink: 0;
+    }
+
+    .found-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .found-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a2e;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .found-meta {
+      font-size: 12px;
+      color: #888780;
+      margin-top: 2px;
+    }
+
+    .found-pts {
+      font-family: 'DM Serif Display', serif;
+      font-size: 18px;
+      color: #1a1a2e;
+      flex-shrink: 0;
+    }
+
+    .found-pts span {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      color: #888780;
+      display: block;
+      text-align: right;
+    }
+
+    .not-found {
+      text-align: center;
+      padding: 1rem 0;
+      color: #888780;
+      font-size: 14px;
+    }
+
+    .not-found strong {
+      display: block;
+      color: #1a1a2e;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .card-section {
+      display: none;
+      margin-top: 0;
+    }
+
+    .card-section.visible {
+      display: block;
+    }
+
+    .membership-card {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      border-radius: 20px;
+      background: linear-gradient(140deg, #1a1a2e 0%, #16213e 55%, #0f3460 100%);
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(15, 52, 96, 0.4), 0 2px 8px rgba(0, 0, 0, 0.15);
+      animation: revealCard 0.55s cubic-bezier(0.23, 1, 0.32, 1) both;
+    }
+
+    @keyframes revealCard {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card-top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #c9a96e, #e8d5b7, #c9a96e);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(232, 213, 183, 0.07);
+    }
+
+    .orb1 {
+      width: 240px;
+      height: 240px;
+      top: -90px;
+      right: -70px;
+    }
+
+    .orb2 {
+      width: 160px;
+      height: 160px;
+      bottom: -70px;
+      left: -40px;
+    }
+
+    .card-inner {
+      position: relative;
+      padding: 22px 26px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .org-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .initials-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #e8d5b7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1a1a2e;
+      flex-shrink: 0;
+    }
+
+    .org-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 13px;
+      color: #e8d5b7;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .card-badge {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #c9a96e;
+      border: 1px solid rgba(201, 169, 110, 0.45);
+      border-radius: 20px;
+      padding: 4px 11px;
+    }
+
+    .card-mid {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .card-pts-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 30px;
+      color: #e8d5b7;
+      line-height: 1;
+    }
+
+    .card-pts-lbl {
+      font-size: 12px;
+      color: #e8d5b7;
+      opacity: 0.6;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .card-bottom .member-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      color: #f5efe6;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-bottom .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .phone-display {
+      font-size: 12px;
+      color: #e8d5b7;
+      opacity: 0.7;
+    }
+
+    .member-id {
+      font-size: 11px;
+      color: #e8d5b7;
+      opacity: 0.4;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .points-panel {
+      background: #fff;
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+      margin-top: 1.25rem;
+      animation: revealCard 0.55s 0.1s cubic-bezier(0.23, 1, 0.32, 1) both;
+    }
+
+    .panel-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #888780;
+      margin-bottom: 1rem;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-box {
+      background: #faf9f7;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #aaa89f;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      color: #1a1a2e;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: #888780;
+      margin-top: 2px;
+    }
+
+    .progress-wrap {
+      margin-bottom: 1.25rem;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .progress-label {
+      font-size: 12px;
+      color: #888780;
+    }
+
+    .progress-pct {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: #f0ece5;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #c9a96e, #e8d5b7);
+      border-radius: 99px;
+      transition: width 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .add-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .add-pfx-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .add-pfx-wrap span {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      font-weight: 600;
+      color: #aaa89f;
+      pointer-events: none;
+    }
+
+    .add-pfx-wrap input {
+      width: 100%;
+      padding: 11px 14px 11px 26px;
+      border: 1.5px solid #e8e4de;
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: #1a1a2e;
+      background: #faf9f7;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .add-pfx-wrap input:focus {
+      border-color: #1a1a2e;
+      background: #fff;
+    }
+
+    .add-btn {
+      padding: 11px 18px;
+      background: #1a1a2e;
+      color: #e8d5b7;
+      border: none;
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .add-btn:hover {
+      opacity: 0.85;
+    }
+
+    .add-btn:active {
+      transform: scale(0.97);
+    }
+
+    .tier-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+
+    .t-bronze {
+      background: #f5ede0;
+      color: #9a6b3c;
+    }
+
+    .t-silver {
+      background: #eef0f2;
+      color: #5a6472;
+    }
+
+    .t-gold {
+      background: #fdf3dc;
+      color: #8a6400;
+    }
+
+    .t-plat {
+      background: #e8e6f0;
+      color: #3c3480;
+    }
+
+    .history-list {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .history-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0ece5;
+      font-size: 13px;
+      color: #5f5e5a;
+    }
+
+    .history-list li:last-child {
+      border-bottom: none;
+    }
+
+    .h-pts {
+      font-weight: 600;
+      color: #3b6d11;
+    }
+
+    .h-usd {
+      color: #888780;
+      font-size: 12px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 1.25rem;
+    }
+
+    .action-row button {
+      flex: 1;
+    }
+
+    .members-panel {
+      background: #fff;
+      border-radius: 20px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .members-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .members-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #888780;
+    }
+
+    .members-count {
+      font-size: 12px;
+      color: #aaa89f;
+    }
+
+    .member-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0ece5;
+      cursor: pointer;
+      transition: background 0.15s;
+      border-radius: 8px;
+      padding-left: 4px;
+      padding-right: 4px;
+    }
+
+    .member-row:last-child {
+      border-bottom: none;
+    }
+
+    .member-row:hover {
+      background: #faf9f7;
+    }
+
+    .m-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #1a1a2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e8d5b7;
+      flex-shrink: 0;
+    }
+
+    .m-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .m-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a2e;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .m-phone {
+      font-size: 12px;
+      color: #888780;
+      margin-top: 1px;
+    }
+
+    .m-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .m-pts {
+      font-family: 'DM Serif Display', serif;
+      font-size: 16px;
+      color: #1a1a2e;
+    }
+
+    .m-tier {
+      font-size: 11px;
+      color: #aaa89f;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 0;
+      color: #aaa89f;
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1a1a2e;
+      color: #e8d5b7;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: 20px;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .divider {
+      height: 1px;
+      background: #f0ece5;
+      margin: 1.25rem 0;
+    }
+
+    /* welcome success animation */
+    .success-blink {
+      animation: gentlePulse 0.4s ease-in-out;
+    }
+
+    @keyframes gentlePulse {
+      0% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.02);
+        background: #fef7e0;
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="container">
-  <div class="header">
-    <img src="/images/logo.png" alt="Logo" width="150" height="150" />
-    <h1>CS Premium Membership</h1>
-    <p>Earn 1 point for every $1 spent</p>
-  </div>
+  <div class="container">
+    <div class="header">
+      <img src="https://placehold.co/150x150/1a1a2e/e8d5b7?text=CS" alt="Logo" width="150" height="150"
+        style="border-radius: 50%; object-fit: cover; margin-bottom: 4px;" />
+      <h1>CS Premium Membership</h1>
+      <p>Earn 1 point for every $1 spent</p>
+    </div>
 
-  <!-- Tabs -->
-  <div class="tabs">
-    <button class="tab active" onclick="switchTab('register')">Register</button>
-    <button class="tab" onclick="switchTab('lookup')">Look Up</button>
-    <button class="tab" onclick="switchTab('all')">All Members</button>
-  </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="register">Register</button>
+      <button class="tab" data-tab="lookup">Look Up</button>
+      <button class="tab" data-tab="all">All Members</button>
+    </div>
 
-  <!-- ── REGISTER TAB ── -->
-  <div id="tab-register">
-    <form class="panel" id="register-form">
-      <div class="field">
-        <label for="fname">Full name</label>
-        <input type="text" id="fname" placeholder="e.g. Dara Sophea" autocomplete="name" />
-        <div class="error-msg" id="name-err">Please enter your full name.</div>
-      </div>
-      <div class="field">
-        <label for="fphone">Phone number</label>
-        <input type="tel" id="fphone" placeholder="e.g. +855 12 345 678" autocomplete="tel" />
-        <div class="error-msg" id="phone-err">Please enter your phone number.</div>
-        <div class="error-msg" id="dup-err">This phone number is already registered.</div>
-      </div>
-      <div class="field">
-        <label for="finitial">Initial USD spent (optional)</label>
-        <div class="pfx-wrap">
-          <span class="pfx">$</span>
-          <input type="number" id="finitial" placeholder="0.00" min="0" step="0.01" />
+    <!-- REGISTER TAB -->
+    <div id="tab-register">
+      <form class="panel" id="register-form" onsubmit="return false;">
+        <div class="field">
+          <label for="fname">Full name</label>
+          <input type="text" id="fname" placeholder="e.g. Dara Sophea" autocomplete="name" />
+          <div class="error-msg" id="name-err">Please enter your full name.</div>
         </div>
-        <div class="hint">1 pt per $1 — leave blank to start at 0</div>
-      </div>
-      <button type="button" class="btn" onclick="registerMember()">Generate membership card →</button>
-    </form>
+        <div class="field">
+          <label for="fphone">Phone number</label>
+          <input type="tel" id="fphone" placeholder="e.g. +855 12 345 678" autocomplete="tel" />
+          <div class="error-msg" id="phone-err">Please enter your phone number.</div>
+          <div class="error-msg" id="dup-err">This phone number is already registered.</div>
+        </div>
+        <div class="field">
+          <label for="finitial">Initial USD spent (optional)</label>
+          <div class="pfx-wrap">
+            <span class="pfx">$</span>
+            <input type="number" id="finitial" placeholder="0.00" min="0" step="0.01" />
+          </div>
+          <div class="hint">1 pt per $1 — leave blank to start at 0</div>
+        </div>
+        <button type="button" class="btn" id="regGenerateBtn">Generate membership card →</button>
+      </form>
 
-    <!-- Card view after registration -->
-    <div class="card-section" id="card-section">
-      <div class="membership-card">
-        <div class="card-top-bar"></div>
-        <div class="orb orb1"></div><div class="orb orb2"></div>
-        <div class="card-inner">
-          <div class="card-top-row">
-            <div class="org-row">
-              <div class="initials-circle" id="card-initials">?</div>
-              <span class="org-name">Member Club</span>
+      <div class="card-section" id="card-section">
+        <div class="membership-card" id="newCard">
+          <div class="card-top-bar"></div>
+          <div class="orb orb1"></div>
+          <div class="orb orb2"></div>
+          <div class="card-inner">
+            <div class="card-top-row">
+              <div class="org-row">
+                <div class="initials-circle" id="card-initials">?</div><span class="org-name">Member Club</span>
+              </div>
+              <div class="card-badge" id="card-tier">Bronze</div>
             </div>
-            <div class="card-badge" id="card-tier">Bronze</div>
-          </div>
-          <div class="card-mid">
-            <span class="card-pts-num" id="card-pts">0</span>
-            <span class="card-pts-lbl">pts</span>
-          </div>
-          <div class="card-bottom">
-            <p class="member-name" id="card-name">—</p>
-            <div class="meta-row">
-              <span class="phone-display" id="card-phone">—</span>
-              <span class="member-id" id="card-id">—</span>
+            <div class="card-mid"><span class="card-pts-num" id="card-pts">0</span><span class="card-pts-lbl">pts</span>
+            </div>
+            <div class="card-bottom">
+              <p class="member-name" id="card-name">—</p>
+              <div class="meta-row"><span class="phone-display" id="card-phone">—</span><span class="member-id"
+                  id="card-id">—</span></div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="points-panel">
-        <div class="tier-pill t-bronze" id="tier-pill">Bronze Member</div>
-        <div class="stats-row">
-          <div class="stat-box">
-            <div class="stat-label">Total points</div>
-            <div class="stat-value" id="stat-pts">0</div>
-            <div class="stat-sub">pts earned</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">Total spent</div>
-            <div class="stat-value" id="stat-usd">$0</div>
-            <div class="stat-sub">USD lifetime</div>
-          </div>
-        </div>
-        <div class="progress-wrap">
-          <div class="progress-head">
-            <span class="progress-label" id="prog-label">Next: Silver at 500 pts</span>
-            <span class="progress-pct" id="prog-pct">0%</span>
-          </div>
-          <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
-        </div>
-        <p class="panel-title">Add points — enter USD spent</p>
-        <div class="add-row">
-          <div class="add-pfx-wrap">
-            <span>$</span>
-            <input type="number" id="add-usd" placeholder="0.00" min="0.01" step="0.01" />
-          </div>
-          <button class="add-btn" onclick="addPoints()">Add →</button>
-        </div>
-        <ul class="history-list" id="history-list"></ul>
-      </div>
-
-      <div class="action-row">
-        <button class="btn btn-outline" onclick="backToRegister()">← Register another</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── LOOK UP TAB ── -->
-  <div id="tab-lookup" class="panel-hidden">
-    <div class="panel">
-      <div class="field" style="margin-bottom:0.75rem">
-        <label for="search-phone">Search by phone number</label>
-        <input type="tel" id="search-phone" placeholder="e.g. +855 12 345 678" oninput="liveSearch()" />
-      </div>
-      <div class="search-result" id="search-result"></div>
-    </div>
-
-    <!-- Lookup card view -->
-    <div class="card-section" id="lookup-card-section">
-      <div class="membership-card">
-        <div class="card-top-bar"></div>
-        <div class="orb orb1"></div><div class="orb orb2"></div>
-        <div class="card-inner">
-          <div class="card-top-row">
-            <div class="org-row">
-              <div class="initials-circle" id="lk-initials">?</div>
-              <span class="org-name">Member Club</span>
+        <div class="points-panel">
+          <div class="tier-pill t-bronze" id="tier-pill">Bronze Member</div>
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-label">Total points</div>
+              <div class="stat-value" id="stat-pts">0</div>
+              <div class="stat-sub">pts earned</div>
             </div>
-            <div class="card-badge" id="lk-tier">Bronze</div>
+            <div class="stat-box">
+              <div class="stat-label">Total spent</div>
+              <div class="stat-value" id="stat-usd">$0</div>
+              <div class="stat-sub">USD lifetime</div>
+            </div>
           </div>
-          <div class="card-mid">
-            <span class="card-pts-num" id="lk-pts">0</span>
-            <span class="card-pts-lbl">pts</span>
+          <div class="progress-wrap">
+            <div class="progress-head"><span class="progress-label" id="prog-label">Next: Silver at 500 pts</span><span
+                class="progress-pct" id="prog-pct">0%</span></div>
+            <div class="progress-track">
+              <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+            </div>
           </div>
-          <div class="card-bottom">
-            <p class="member-name" id="lk-name">—</p>
-            <div class="meta-row">
-              <span class="phone-display" id="lk-phone">—</span>
-              <span class="member-id" id="lk-id">—</span>
+          <p class="panel-title">Add points — enter USD spent</p>
+          <div class="add-row">
+            <div class="add-pfx-wrap"><span>$</span><input type="number" id="add-usd" placeholder="0.00" min="0.01"
+                step="0.01" /></div><button class="add-btn" onclick="addPoints()">Add →</button>
+          </div>
+          <ul class="history-list" id="history-list"></ul>
+        </div>
+
+        <div class="action-row"><button class="btn btn-outline" onclick="backToRegister()">← Register another</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOOKUP TAB -->
+    <div id="tab-lookup" class="panel-hidden">
+      <div class="panel">
+        <div class="field" style="margin-bottom:0.75rem"><label for="search-phone">Search by phone number</label><input
+            type="tel" id="search-phone" placeholder="e.g. +855 12 345 678" oninput="liveSearch()" /></div>
+        <div class="search-result" id="search-result"></div>
+      </div>
+      <div class="card-section" id="lookup-card-section">
+        <div class="membership-card">
+          <div class="card-top-bar"></div>
+          <div class="orb orb1"></div>
+          <div class="orb orb2"></div>
+          <div class="card-inner">
+            <div class="card-top-row">
+              <div class="org-row">
+                <div class="initials-circle" id="lk-initials">?</div><span class="org-name">Member Club</span>
+              </div>
+              <div class="card-badge" id="lk-tier">Bronze</div>
+            </div>
+            <div class="card-mid"><span class="card-pts-num" id="lk-pts">0</span><span class="card-pts-lbl">pts</span>
+            </div>
+            <div class="card-bottom">
+              <p class="member-name" id="lk-name">—</p>
+              <div class="meta-row"><span class="phone-display" id="lk-phone">—</span><span class="member-id"
+                  id="lk-id">—</span></div>
             </div>
           </div>
         </div>
+        <div class="points-panel">
+          <div class="tier-pill t-bronze" id="lk-tier-pill">Bronze Member</div>
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-label">Total points</div>
+              <div class="stat-value" id="lk-stat-pts">0</div>
+              <div class="stat-sub">pts earned</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Total spent</div>
+              <div class="stat-value" id="lk-stat-usd">$0</div>
+              <div class="stat-sub">USD lifetime</div>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-head"><span class="progress-label" id="lk-prog-label">Next: Silver at 500
+                pts</span><span class="progress-pct" id="lk-prog-pct">0%</span></div>
+            <div class="progress-track">
+              <div class="progress-fill" id="lk-prog-fill" style="width:0%"></div>
+            </div>
+          </div>
+          <p class="panel-title">Add points — enter USD spent</p>
+          <div class="add-row">
+            <div class="add-pfx-wrap"><span>$</span><input type="number" id="lk-add-usd" placeholder="0.00" min="0.01"
+                step="0.01" /></div><button class="add-btn" onclick="lkAddPoints()">Add →</button>
+          </div>
+          <div class="divider"></div>
+          <p class="panel-title">Redeem points</p>
+          <div class="add-row">
+            <div class="add-pfx-wrap"><span>★</span><input type="number" id="lk-redeem-pts" placeholder="0" min="1"
+                step="1" /></div><button class="add-btn" onclick="lkRedeemPoints()">Redeem →</button>
+          </div>
+          <ul class="history-list" id="lk-history-list"></ul>
+        </div>
+        <div class="action-row"><button class="btn btn-outline" onclick="backToSearch()">← Search again</button></div>
       </div>
+    </div>
 
-      <div class="points-panel">
-        <div class="tier-pill t-bronze" id="lk-tier-pill">Bronze Member</div>
-        <div class="stats-row">
-          <div class="stat-box">
-            <div class="stat-label">Total points</div>
-            <div class="stat-value" id="lk-stat-pts">0</div>
-            <div class="stat-sub">pts earned</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">Total spent</div>
-            <div class="stat-value" id="lk-stat-usd">$0</div>
-            <div class="stat-sub">USD lifetime</div>
-          </div>
+    <!-- ALL MEMBERS TAB -->
+    <div id="tab-all" class="panel-hidden">
+      <div class="members-panel">
+        <div class="members-header"><span class="members-title">All members</span><span class="members-count"
+            id="members-count">0 members</span></div>
+        <div id="members-list">
+          <div class="empty-state">No members registered yet.</div>
         </div>
-        <div class="progress-wrap">
-          <div class="progress-head">
-            <span class="progress-label" id="lk-prog-label">Next: Silver at 500 pts</span>
-            <span class="progress-pct" id="lk-prog-pct">0%</span>
-          </div>
-          <div class="progress-track"><div class="progress-fill" id="lk-prog-fill" style="width:0%"></div></div>
-        </div>
-        <p class="panel-title">Add points — enter USD spent</p>
-        <div class="add-row">
-          <div class="add-pfx-wrap">
-            <span>$</span>
-            <input type="number" id="lk-add-usd" placeholder="0.00" min="0.01" step="0.01" />
-          </div>
-          <button class="add-btn" onclick="lkAddPoints()">Add →</button>
-        </div>
-        <div class="divider"></div>
-
-        <p class="panel-title">Redeem points</p>
-
-        <div class="add-row">
-          <div class="add-pfx-wrap">
-            <span>★</span>
-            <input type="number" id="lk-redeem-pts" placeholder="0" min="1" step="1" />
-          </div>
-          <button class="add-btn" onclick="lkRedeemPoints()">Redeem →</button>
-        </div>
-        <ul class="history-list" id="lk-history-list"></ul>
-      </div>
-
-      <div class="action-row">
-        <button class="btn btn-outline" onclick="backToSearch()">← Search again</button>
       </div>
     </div>
   </div>
-
-  <!-- ── ALL MEMBERS TAB ── -->
-  <div id="tab-all" class="panel-hidden">
-    <div class="members-panel">
-      <div class="members-header">
-        <span class="members-title">All members</span>
-        <span class="members-count" id="members-count">0 members</span>
-      </div>
-      <div id="members-list"><div class="empty-state">No members registered yet.</div></div>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-const TIERS = [
-  { name:'Bronze',   min:0,    cls:'t-bronze' },
-  { name:'Silver',   min:500,  cls:'t-silver' },
-  { name:'Gold',     min:1500, cls:'t-gold' },
-  { name:'Platinum', min:5000, cls:'t-plat' },
-];
-
-// ── Storage helpers ──
-function loadMembers() {
-  try { return JSON.parse(localStorage.getItem('mc_members') || '{}'); } catch { return {}; }
-}
-function saveMembers(m) {
-  localStorage.setItem('mc_members', JSON.stringify(m));
-}
-
-function getTier(p) { return [...TIERS].reverse().find(t => p >= t.min); }
-
-// ── Tab switching ──
-function switchTab(tab) {
-  ['register','lookup','all'].forEach(t => {
-    document.getElementById('tab-'+t).classList.toggle('panel-hidden', t !== tab);
-  });
-  document.querySelectorAll('.tab').forEach((el, i) => {
-    el.classList.toggle('active', ['register','lookup','all'][i] === tab);
-  });
-  if (tab === 'all') renderAllMembers();
-  if (tab === 'lookup') {
-    document.getElementById('search-phone').value = '';
-    document.getElementById('search-result').classList.remove('visible');
-    document.getElementById('search-result').innerHTML = '';
-    document.getElementById('lookup-card-section').classList.remove('visible');
-  }
-}
-
-// ── Shared card render ──
-function renderCard(prefix, member) {
-  const tier = getTier(member.points);
-  const next = TIERS.find(t => t.min > member.points);
-  const words = member.name.split(' ').filter(Boolean);
-  const initials = (words[0][0] + (words[1] ? words[1][0] : '')).toUpperCase();
-
-  document.getElementById(prefix+'initials').textContent = initials;
-  document.getElementById(prefix+'tier').textContent = tier.name;
-  document.getElementById(prefix+'pts').textContent = member.points.toLocaleString();
-  document.getElementById(prefix+'name').textContent = member.name;
-  document.getElementById(prefix+'phone').textContent = member.phone;
-  document.getElementById(prefix+'id').textContent = member.id;
-
-  const pill = document.getElementById(prefix+'tier-pill');
-  pill.textContent = tier.name + ' Member';
-  pill.className = 'tier-pill ' + tier.cls;
-
-  document.getElementById(prefix+'stat-pts').textContent = member.points.toLocaleString();
-  document.getElementById(prefix+'stat-usd').textContent = '$' + member.totalUSD.toFixed(2);
-
-  if (next) {
-    const pct = Math.min(100, Math.round(((member.points - tier.min) / (next.min - tier.min)) * 100));
-    document.getElementById(prefix+'prog-label').textContent = 'Next: ' + next.name + ' at ' + next.min.toLocaleString() + ' pts';
-    document.getElementById(prefix+'prog-pct').textContent = pct + '%';
-    document.getElementById(prefix+'prog-fill').style.width = pct + '%';
-  } else {
-    document.getElementById(prefix+'prog-label').textContent = 'Platinum — maximum tier reached';
-    document.getElementById(prefix+'prog-pct').textContent = '100%';
-    document.getElementById(prefix+'prog-fill').style.width = '100%';
-  }
-
-  const list = document.getElementById(prefix+'history-list');
-  list.innerHTML = '';
-  [...member.history].reverse().slice(0, 6).forEach(h => {
-    const li = document.createElement('li');
-    const sign = h.pts >= 0 ? '+' : '';
-
-    li.innerHTML = `
-    <span>${h.time}</span>
-    <span>
-    <span class="h-usd">${h.usd > 0 ? `<span class="h-usd">$${h.usd.toFixed(2)}</span>` : ''}</span>
-    &nbsp;&nbsp;
-    <span class="h-pts">${sign}${h.pts} pts</span>
-    </span>
-    `;
-    list.appendChild(li);
-  });
-}
-
-// ── Register ──
-let currentPhone = null;
-
-function registerMember() {
-  const name = document.getElementById('fname').value.trim();
-  const phone = document.getElementById('fphone').value.trim();
-  const init = parseFloat(document.getElementById('finitial').value) || 0;
-
-  document.getElementById('fname').classList.toggle('error', !name);
-  document.getElementById('fphone').classList.toggle('error', !phone);
-  document.getElementById('name-err').style.display = name ? 'none' : 'block';
-  document.getElementById('phone-err').style.display = phone ? 'none' : 'block';
-  document.getElementById('dup-err').style.display = 'none';
-  if (!name || !phone) return;
-
-  const members = loadMembers();
-  if (members[phone]) {
-    document.getElementById('fphone').classList.add('error');
-    document.getElementById('dup-err').style.display = 'block';
-    return;
-  }
-
-  const id = 'MC-' + Math.floor(10000 + Math.random() * 90000);
-  const member = {
-    id, name, phone,
-    points: Math.floor(init),
-    totalUSD: init,
-    history: init > 0 ? [{ usd: init, pts: Math.floor(init), time: 'Initial' }] : [],
-    createdAt: new Date().toISOString()
-  };
-  members[phone] = member;
-  saveMembers(members);
-  currentPhone = phone;
-
-  /* reset form FIRST */
-  document.getElementById('register-form').reset();
-
-  /* force remove autofill visually */
-  document.getElementById('fname').value = '';
-  document.getElementById('fphone').value = '';
-  document.getElementById('finitial').value = '';
-
-  /* render card AFTER reset */
-  renderCard('card-', member);
-
-  /* remove errors */
-  document.getElementById('fname').classList.remove('error');
-  document.getElementById('fphone').classList.remove('error');
-
-  document.getElementById('name-err').style.display = 'none';
-  document.getElementById('phone-err').style.display = 'none';
-  document.getElementById('dup-err').style.display = 'none';
-
-  /* success toast */
-  showToast('🎉 Membership created successfully!');
-}
-
-function addPoints() {
-  const usd = parseFloat(document.getElementById('add-usd').value);
-  if (!usd || usd <= 0) { showToast('Enter a valid USD amount'); return; }
-  const members = loadMembers();
-  const m = members[currentPhone];
-  const prevTier = getTier(m.points).name;
-  const pts = Math.floor(usd);
-  m.points += pts;
-  m.totalUSD += usd;
-  const now = new Date();
-  m.history.push({ usd, pts, time: now.toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) });
-  members[currentPhone] = m;
-  saveMembers(members);
-  document.getElementById('add-usd').value = '';
-  renderCard('card-', m);
-  const newTier = getTier(m.points).name;
-  showToast(newTier !== prevTier ? '🎉 Upgraded to ' + newTier + '!' : '+' + pts + ' pts for $' + usd.toFixed(2));
-}
-
-function redeemPoints() {
-  const pts = parseInt(document.getElementById('redeem-pts').value);
-
-  if (!pts || pts <= 0) {
-    showToast('Enter valid points');
-    return;
-  }
-
-  const members = loadMembers();
-  const m = members[currentPhone];
-
-  if (pts > m.points) {
-    showToast('Not enough points');
-    return;
-  }
-
-  m.points -= pts;
-
-  const now = new Date();
-
-  m.history.push({
-    usd: 0,
-    pts: -pts,
-    time: 'Redeemed ' + now.toLocaleTimeString([], {
-      hour:'2-digit',
-      minute:'2-digit'
-    })
-  });
-
-  members[currentPhone] = m;
-
-  saveMembers(members);
-
-  document.getElementById('redeem-pts').value = '';
-
-  renderCard('card-', m);
-
-  showToast('-' + pts + ' pts redeemed');
-}
-
-function lkRedeemPoints() {
-  const pts = parseInt(document.getElementById('lk-redeem-pts').value);
-
-  if (!pts || pts <= 0) {
-    showToast('Enter valid points');
-    return;
-  }
-
-  const members = loadMembers();
-  const m = members[lkPhone];
-
-  if (pts > m.points) {
-    showToast('Not enough points');
-    return;
-  }
-
-  m.points -= pts;
-
-  const now = new Date();
-
-  m.history.push({
-    usd: 0,
-    pts: -pts,
-    time: 'Redeemed ' + now.toLocaleTimeString([], {
-      hour:'2-digit',
-      minute:'2-digit'
-    })
-  });
-
-  members[lkPhone] = m;
-
-  saveMembers(members);
-
-  document.getElementById('lk-redeem-pts').value = '';
-
-  renderCard('lk-', m);
-
-  showToast('-' + pts + ' pts redeemed');
-}
-
-function backToRegister() {
-  currentPhone = null;
-  ['fname','fphone','finitial'].forEach(id => { const el = document.getElementById(id); el.value = ''; el.classList.remove('error'); });
-  document.getElementById('register-form').style.display = 'block';
-  document.getElementById('card-section').classList.remove('visible');
-}
-
-// ── Look up ──
-let lkPhone = null;
-
-function liveSearch() {
-  const q = document.getElementById('search-phone').value.trim();
-  const res = document.getElementById('search-result');
-  document.getElementById('lookup-card-section').classList.remove('visible');
-  lkPhone = null;
-
-  if (q.length < 3) { res.classList.remove('visible'); res.innerHTML = ''; return; }
-
-  const members = loadMembers();
-  const matches = Object.values(members).filter(m => m.phone.replace(/\s/g,'').includes(q.replace(/\s/g,'')));
-
-  res.classList.add('visible');
-  if (matches.length === 0) {
-    res.innerHTML = `<div class="not-found"><strong>No member found</strong>Try a different number or register them.</div>`;
-  } else {
-    res.innerHTML = matches.slice(0, 5).map(m => {
-      const words = m.name.split(' ').filter(Boolean);
-      const initials = (words[0][0] + (words[1] ? words[1][0] : '')).toUpperCase();
-      const tier = getTier(m.points);
-      return `<div class="found-card" onclick="openMember('${m.phone}')">
-        <div class="found-avatar">${initials}</div>
-        <div class="found-info">
-          <div class="found-name">${m.name}</div>
-          <div class="found-meta">${m.phone} · ${m.id}</div>
-        </div>
-        <div class="found-pts">${m.points.toLocaleString()}<span>${tier.name}</span></div>
-      </div>`;
-    }).join('');
-  }
-}
-
-function openMember(phone) {
-  const members = loadMembers();
-  const m = members[phone];
-  if (!m) return;
-  lkPhone = phone;
-  renderCard('lk-', m);
-  document.getElementById('search-result').classList.remove('visible');
-  document.getElementById('lookup-card-section').classList.add('visible');
-}
-
-function lkAddPoints() {
-  const usd = parseFloat(document.getElementById('lk-add-usd').value);
-  if (!usd || usd <= 0) { showToast('Enter a valid USD amount'); return; }
-  const members = loadMembers();
-  const m = members[lkPhone];
-  const prevTier = getTier(m.points).name;
-  const pts = Math.floor(usd);
-  m.points += pts;
-  m.totalUSD += usd;
-  const now = new Date();
-  m.history.push({ usd, pts, time: now.toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) });
-  members[lkPhone] = m;
-  saveMembers(members);
-  document.getElementById('lk-add-usd').value = '';
-  renderCard('lk-', m);
-  const newTier = getTier(m.points).name;
-  showToast(newTier !== prevTier ? '🎉 Upgraded to ' + newTier + '!' : '+' + pts + ' pts for $' + usd.toFixed(2));
-}
-
-function backToSearch() {
-  lkPhone = null;
-  document.getElementById('search-phone').value = '';
-  document.getElementById('search-result').classList.remove('visible');
-  document.getElementById('search-result').innerHTML = '';
-  document.getElementById('lookup-card-section').classList.remove('visible');
-}
-
-// ── All members ──
-function renderAllMembers() {
-  const members = loadMembers();
-  const list = Object.values(members).sort((a, b) => b.points - a.points);
-  const el = document.getElementById('members-list');
-  document.getElementById('members-count').textContent = list.length + ' member' + (list.length !== 1 ? 's' : '');
-
-  if (list.length === 0) {
-    el.innerHTML = '<div class="empty-state">No members registered yet.</div>';
-    return;
-  }
-
-  el.innerHTML = list.map(m => {
-    const words = m.name.split(' ').filter(Boolean);
-    const initials = (words[0][0] + (words[1] ? words[1][0] : '')).toUpperCase();
-    const tier = getTier(m.points);
-    return `<div class="member-row" onclick="openFromAll('${m.phone}')">
-      <div class="m-avatar">${initials}</div>
-      <div class="m-info">
-        <div class="m-name">${m.name}</div>
-        <div class="m-phone">${m.phone}</div>
-      </div>
-      <div class="m-right">
-        <div class="m-pts">${m.points.toLocaleString()} pts</div>
-        <div class="m-tier">${tier.name}</div>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function openFromAll(phone) {
-  switchTab('lookup');
-  document.getElementById('search-phone').value = phone;
-  liveSearch();
-  openMember(phone);
-}
-
-// ── Toast ──
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
-}
-
-// ── Keyboard shortcuts ──
-document.getElementById('fname').addEventListener('keydown', e => { if (e.key==='Enter') document.getElementById('fphone').focus(); });
-document.getElementById('fphone').addEventListener('keydown', e => { if (e.key==='Enter') document.getElementById('finitial').focus(); });
-document.getElementById('finitial').addEventListener('keydown', e => { if (e.key==='Enter') registerMember(); });
-document.getElementById('add-usd').addEventListener('keydown', e => { if (e.key==='Enter') addPoints(); });
-document.getElementById('lk-add-usd').addEventListener('keydown', e => { if (e.key==='Enter') lkAddPoints(); });
-</script>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const TIERS = [{ name: 'Bronze', min: 0, cls: 't-bronze' }, { name: 'Silver', min: 500, cls: 't-silver' }, { name: 'Gold', min: 1500, cls: 't-gold' }, { name: 'Platinum', min: 5000, cls: 't-plat' }];
+    function loadMembers() { try { return JSON.parse(localStorage.getItem('mc_members') || '{}'); } catch { return {}; } }
+    function saveMembers(m) { localStorage.setItem('mc_members', JSON.stringify(m)); }
+    function getTier(p) { return [...TIERS].reverse().find(t => p >= t.min); }
+
+    function showToast(msg, isSuccess = true) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.background = isSuccess ? '#1a1a2e' : '#c23b22';
+      t.classList.add('show');
+      setTimeout(() => { t.classList.remove('show'); t.style.background = '#1a1a2e'; }, 2800);
+    }
+
+    function renderCard(prefix, member) {
+      if (!member) return;
+      const tier = getTier(member.points);
+      const next = TIERS.find(t => t.min > member.points);
+      const words = member.name.split(' ').filter(Boolean);
+      const initials = (words[0]?.[0] || '') + (words[1]?.[0] || '');
+      const finalInitials = initials.toUpperCase() || 'M';
+      document.getElementById(prefix + 'initials').textContent = finalInitials;
+      if (document.getElementById(prefix + 'tier')) document.getElementById(prefix + 'tier').textContent = tier.name;
+      if (document.getElementById(prefix + 'pts')) document.getElementById(prefix + 'pts').textContent = member.points.toLocaleString();
+      if (document.getElementById(prefix + 'name')) document.getElementById(prefix + 'name').textContent = member.name;
+      if (document.getElementById(prefix + 'phone')) document.getElementById(prefix + 'phone').textContent = member.phone;
+      if (document.getElementById(prefix + 'id')) document.getElementById(prefix + 'id').textContent = member.id;
+      const pill = document.getElementById(prefix + 'tier-pill');
+      if (pill) { pill.textContent = tier.name + ' Member'; pill.className = 'tier-pill ' + tier.cls; }
+      const statPts = document.getElementById(prefix + 'stat-pts'); if (statPts) statPts.textContent = member.points.toLocaleString();
+      const statUsd = document.getElementById(prefix + 'stat-usd'); if (statUsd) statUsd.textContent = '$' + member.totalUSD.toFixed(2);
+      if (next) {
+        const pct = Math.min(100, Math.round(((member.points - tier.min) / (next.min - tier.min)) * 100));
+        if (document.getElementById(prefix + 'prog-label')) document.getElementById(prefix + 'prog-label').textContent = 'Next: ' + next.name + ' at ' + next.min.toLocaleString() + ' pts';
+        if (document.getElementById(prefix + 'prog-pct')) document.getElementById(prefix + 'prog-pct').textContent = pct + '%';
+        if (document.getElementById(prefix + 'prog-fill')) document.getElementById(prefix + 'prog-fill').style.width = pct + '%';
+      } else {
+        if (document.getElementById(prefix + 'prog-label')) document.getElementById(prefix + 'prog-label').textContent = 'Platinum — maximum tier reached';
+        if (document.getElementById(prefix + 'prog-pct')) document.getElementById(prefix + 'prog-pct').textContent = '100%';
+        if (document.getElementById(prefix + 'prog-fill')) document.getElementById(prefix + 'prog-fill').style.width = '100%';
+      }
+      const list = document.getElementById(prefix + 'history-list');
+      if (list) {
+        list.innerHTML = '';
+        [...member.history].reverse().slice(0, 7).forEach(h => {
+          const li = document.createElement('li');
+          const sign = h.pts >= 0 ? '+' : '';
+          li.innerHTML = `<span>${h.time}</span><span>${h.usd > 0 ? `<span class="h-usd">$${h.usd.toFixed(2)}</span>` : ''} &nbsp;&nbsp;<span class="h-pts">${sign}${h.pts} pts</span></span>`;
+          list.appendChild(li);
+        });
+      }
+    }
+
+    let currentPhone = null;
+
+    function registerMember() {
+      const name = document.getElementById('fname').value.trim();
+      const phone = document.getElementById('fphone').value.trim();
+      const init = parseFloat(document.getElementById('finitial').value) || 0;
+      document.getElementById('name-err').style.display = name ? 'none' : 'block';
+      document.getElementById('phone-err').style.display = phone ? 'none' : 'block';
+      document.getElementById('dup-err').style.display = 'none';
+      document.getElementById('fname').classList.toggle('error', !name);
+      document.getElementById('fphone').classList.toggle('error', !phone);
+      if (!name || !phone) return;
+      const members = loadMembers();
+      if (members[phone]) { document.getElementById('dup-err').style.display = 'block'; showToast('This phone is already registered', false); return; }
+      const id = 'MC-' + Math.floor(10000 + Math.random() * 90000);
+      const member = { id, name, phone, points: Math.floor(init), totalUSD: init, history: init > 0 ? [{ usd: init, pts: Math.floor(init), time: 'Initial' }] : [], createdAt: new Date().toISOString() };
+      members[phone] = member;
+      saveMembers(members);
+      currentPhone = phone;
+      document.getElementById('register-form').reset();
+      document.getElementById('fname').value = '';
+      document.getElementById('fphone').value = '';
+      document.getElementById('finitial').value = '';
+      renderCard('card-', member);
+      document.getElementById('fname').classList.remove('error');
+      document.getElementById('fphone').classList.remove('error');
+      document.getElementById('name-err').style.display = 'none';
+      document.getElementById('phone-err').style.display = 'none';
+      document.getElementById('dup-err').style.display = 'none';
+
+      // FIX: show success toast after generating membership
+      showToast('🎉 Membership generated successfully for ' + member.name + '!', true);
+
+      document.getElementById('card-section').classList.add('visible');
+      const formPanel = document.getElementById('register-form');
+      formPanel.style.display = 'none';
+      const newCardDiv = document.getElementById('newCard');
+      if (newCardDiv) newCardDiv.style.animation = 'revealCard 0.5s ease-out';
+      setTimeout(() => { if (newCardDiv) newCardDiv.style.animation = ''; }, 600);
+    }
+
+    function addPoints() {
+      const usd = parseFloat(document.getElementById('add-usd').value);
+      if (!usd || usd <= 0) { showToast('Enter a valid USD amount', false); return; }
+      const members = loadMembers();
+      const m = members[currentPhone];
+      if (!m) return;
+      const prevTier = getTier(m.points).name;
+      const pts = Math.floor(usd);
+      m.points += pts;
+      m.totalUSD += usd;
+      m.history.push({ usd, pts, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+      members[currentPhone] = m;
+      saveMembers(members);
+      document.getElementById('add-usd').value = '';
+      renderCard('card-', m);
+      const newTier = getTier(m.points).name;
+      showToast(newTier !== prevTier ? '🎉 Upgraded to ' + newTier + '!' : '+' + pts + ' pts for $' + usd.toFixed(2));
+    }
+
+    function backToRegister() {
+      currentPhone = null;
+      document.getElementById('register-form').style.display = 'block';
+      document.getElementById('card-section').classList.remove('visible');
+      document.getElementById('fname').value = '';
+      document.getElementById('fphone').value = '';
+      document.getElementById('finitial').value = '';
+      document.getElementById('fname').classList.remove('error');
+      document.getElementById('fphone').classList.remove('error');
+      document.getElementById('name-err').style.display = 'none';
+      document.getElementById('phone-err').style.display = 'none';
+      document.getElementById('dup-err').style.display = 'none';
+    }
+
+    let lkPhone = null;
+    function liveSearch() {
+      const q = document.getElementById('search-phone').value.trim();
+      const resDiv = document.getElementById('search-result');
+      document.getElementById('lookup-card-section').classList.remove('visible');
+      lkPhone = null;
+      if (q.length < 2) { resDiv.classList.remove('visible'); resDiv.innerHTML = ''; return; }
+      const members = loadMembers();
+      const matches = Object.values(members).filter(m => m.phone.replace(/\s/g, '').includes(q.replace(/\s/g, '')));
+      resDiv.classList.add('visible');
+      if (matches.length === 0) { resDiv.innerHTML = `<div class="not-found"><strong>No member found</strong>Try a different number or register them.</div>`; }
+      else {
+        resDiv.innerHTML = matches.slice(0, 6).map(m => {
+          const words = m.name.split(' '); const initials = ((words[0]?.[0] || '') + (words[1]?.[0] || '')).toUpperCase() || 'M';
+          const tier = getTier(m.points);
+          return `<div class="found-card" onclick="openMember('${m.phone}')"><div class="found-avatar">${initials}</div><div class="found-info"><div class="found-name">${escapeHtml(m.name)}</div><div class="found-meta">${m.phone} · ${m.id}</div></div><div class="found-pts">${m.points.toLocaleString()}<span>${tier.name}</span></div></div>`;
+        }).join('');
+      }
+    }
+    function escapeHtml(str) { return str.replace(/[&<>]/g, function (m) { if (m === '&') return '&amp;'; if (m === '<') return '&lt;'; if (m === '>') return '&gt;'; return m; }); }
+    function openMember(phone) {
+      const members = loadMembers();
+      const m = members[phone];
+      if (!m) return;
+      lkPhone = phone;
+      renderCard('lk-', m);
+      document.getElementById('search-result').classList.remove('visible');
+      document.getElementById('lookup-card-section').classList.add('visible');
+    }
+    function lkAddPoints() {
+      const usd = parseFloat(document.getElementById('lk-add-usd').value);
+      if (!usd || usd <= 0) { showToast('Enter a valid USD amount', false); return; }
+      const members = loadMembers(); const m = members[lkPhone];
+      if (!m) return;
+      const prevTier = getTier(m.points).name;
+      const pts = Math.floor(usd);
+      m.points += pts; m.totalUSD += usd;
+      m.history.push({ usd, pts, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+      members[lkPhone] = m; saveMembers(members);
+      document.getElementById('lk-add-usd').value = '';
+      renderCard('lk-', m);
+      showToast(getTier(m.points).name !== prevTier ? '🎉 Upgraded to ' + getTier(m.points).name + '!' : '+' + pts + ' pts added');
+    }
+    function lkRedeemPoints() {
+      const pts = parseInt(document.getElementById('lk-redeem-pts').value);
+      if (!pts || pts <= 0) { showToast('Enter valid points', false); return; }
+      const members = loadMembers(); const m = members[lkPhone];
+      if (!m || pts > m.points) { showToast('Not enough points', false); return; }
+      m.points -= pts;
+      m.history.push({ usd: 0, pts: -pts, time: 'Redeemed ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+      members[lkPhone] = m; saveMembers(members);
+      document.getElementById('lk-redeem-pts').value = '';
+      renderCard('lk-', m);
+      showToast('-' + pts + ' pts redeemed');
+    }
+    function backToSearch() { lkPhone = null; document.getElementById('search-phone').value = ''; document.getElementById('search-result').classList.remove('visible'); document.getElementById('lookup-card-section').classList.remove('visible'); }
+    function renderAllMembers() {
+      const members = loadMembers();
+      const list = Object.values(members).sort((a, b) => b.points - a.points);
+      const el = document.getElementById('members-list');
+      document.getElementById('members-count').textContent = list.length + ' member' + (list.length !== 1 ? 's' : '');
+      if (list.length === 0) { el.innerHTML = '<div class="empty-state">No members registered yet.</div>'; return; }
+      el.innerHTML = list.map(m => {
+        const words = m.name.split(' '); const initials = ((words[0]?.[0] || '') + (words[1]?.[0] || '')).toUpperCase() || 'M';
+        const tier = getTier(m.points);
+        return `<div class="member-row" onclick="openFromAll('${m.phone}')"><div class="m-avatar">${initials}</div><div class="m-info"><div class="m-name">${escapeHtml(m.name)}</div><div class="m-phone">${m.phone}</div></div><div class="m-right"><div class="m-pts">${m.points.toLocaleString()} pts</div><div class="m-tier">${tier.name}</div></div></div>`;
+      }).join('');
+    }
+    function openFromAll(phone) { switchTab('lookup'); document.getElementById('search-phone').value = phone; liveSearch(); openMember(phone); }
+    function switchTab(tab) {
+      ['register', 'lookup', 'all'].forEach(t => { document.getElementById('tab-' + t).classList.toggle('panel-hidden', t !== tab); });
+      document.querySelectorAll('.tab').forEach((el, i) => { el.classList.toggle('active', ['register', 'lookup', 'all'][i] === tab); });
+      if (tab === 'all') renderAllMembers();
+      if (tab === 'lookup') { document.getElementById('search-phone').value = ''; document.getElementById('search-result').classList.remove('visible'); document.getElementById('lookup-card-section').classList.remove('visible'); }
+    }
+    document.querySelectorAll('.tab').forEach(btn => { btn.addEventListener('click', () => switchTab(btn.dataset.tab)); });
+    document.getElementById('regGenerateBtn').addEventListener('click', registerMember);
+    document.getElementById('finitial').addEventListener('keydown', e => { if (e.key === 'Enter') registerMember(); });
+    document.getElementById('add-usd').addEventListener('keydown', e => { if (e.key === 'Enter') addPoints(); });
+    document.getElementById('lk-add-usd').addEventListener('keydown', e => { if (e.key === 'Enter') lkAddPoints(); });
+    document.getElementById('lk-redeem-pts').addEventListener('keydown', e => { if (e.key === 'Enter') lkRedeemPoints(); });
+  </script>
 </body>
+
 </html>
