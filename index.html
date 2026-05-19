@@ -156,7 +156,7 @@
 
   <!-- ── REGISTER TAB ── -->
   <div id="tab-register">
-    <div class="panel" id="register-form">
+    <form class="panel" id="register-form">
       <div class="field">
         <label for="fname">Full name</label>
         <input type="text" id="fname" placeholder="e.g. Dara Sophea" autocomplete="name" />
@@ -176,8 +176,8 @@
         </div>
         <div class="hint">1 pt per $1 — leave blank to start at 0</div>
       </div>
-      <button class="btn" onclick="registerMember()">Generate membership card →</button>
-    </div>
+      <button type="button" class="btn" onclick="registerMember()">Generate membership card →</button>
+    </form>
 
     <!-- Card view after registration -->
     <div class="card-section" id="card-section">
@@ -463,10 +463,27 @@ function registerMember() {
   saveMembers(members);
   currentPhone = phone;
 
+  /* reset form FIRST */
+  document.getElementById('register-form').reset();
+
+  /* force remove autofill visually */
+  document.getElementById('fname').value = '';
+  document.getElementById('fphone').value = '';
+  document.getElementById('finitial').value = '';
+
+  /* render card AFTER reset */
   renderCard('card-', member);
-  document.getElementById('register-form').style.display = 'none';
-  document.getElementById('card-section').classList.add('visible');
-  showToast('Member registered!');
+
+  /* remove errors */
+  document.getElementById('fname').classList.remove('error');
+  document.getElementById('fphone').classList.remove('error');
+
+  document.getElementById('name-err').style.display = 'none';
+  document.getElementById('phone-err').style.display = 'none';
+  document.getElementById('dup-err').style.display = 'none';
+
+  /* success toast */
+  showToast('🎉 Membership created successfully!');
 }
 
 function addPoints() {
